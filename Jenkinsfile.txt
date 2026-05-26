@@ -1,0 +1,22 @@
+pipeline {
+    agent any
+
+    tools {
+        maven 'maven'
+    }
+
+    stages {
+
+        stage('Build Mule Application') {
+            steps {
+                bat 'mvn clean package'
+            }
+        }
+
+        stage('Deploy Mule Application') {
+            steps {
+                bat 'mvn clean deploy -DmuleDeploy'
+            }
+        }
+    }
+}
